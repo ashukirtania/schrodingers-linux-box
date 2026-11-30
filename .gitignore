@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.pyo
+runtime_data/
+.sprite
+.env
+*.sqlite3

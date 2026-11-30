@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schrodinger's Linux Box — Paranoid Firecracker Detonation Lab</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="bunker-shell">
+    <!-- Top Status Bar -->
+    <header class="topbar">
+      <div class="brand-block">
+        <div class="brand-eyebrow">FLY.IO HACKSGIVING 2026 · HARDWARE-ISOLATED AGENT</div>
+        <h1 class="brand-title">SCHRÖDINGER'S LINUX BOX</h1>
+        <p class="brand-sub">
+          Uncle Schrödinger's paranoid Firecracker detonation lab — proves 0 secrets leak via Fly Connectors,
+          scores threats with TypeSafeAI Jev, archives dossiers off-box, then wipes its own OS disk.
+        </p>
+      </div>
+      <div class="telemetry-pills">
+        <div class="stat-pill" id="pill-runtime">
+          <span class="pill-label">RUNTIME</span>
+          <span class="pill-value" id="val-runtime">CHECKING...</span>
+        </div>
+        <div class="stat-pill" id="pill-baseline">
+          <span class="pill-label">CLEAN CHECKPOINT</span>
+          <span class="pill-value" id="val-baseline">--</span>
+        </div>
+        <div class="stat-pill stat-ok" id="pill-secrets">
+          <span class="pill-label">SECRETS ON DISK</span>
+          <span class="pill-value" id="val-secrets">0 LEAKED</span>
+        </div>
+        <div class="stat-pill" id="pill-sandbox">
+          <span class="pill-label">SANDBOX ARTIFACTS</span>
+          <span class="pill-value" id="val-sandbox">0 CLEAN</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Zero-Key Auto-Discovered Connector Strip -->
+    <section class="connector-bar">
+      <div class="connector-bar-head">
+        <span class="section-tag">ZERO-KEY CONNECTOR AUTO-DISCOVERY</span>
+        <code class="endpoint-chip">GET https://api.sprites.dev/v1/gateway/list</code>
+        <button class="btn-ghost btn-sm" id="btn-refresh" type="button">Refresh Telemetry</button>
+      </div>
+      <div class="connector-grid" id="connector-grid"></div>
+    </section>
+
+    <!-- Post-Wipe Proof Banner (hidden until after a wipe) -->
+    <section class="wipe-proof-banner hidden" id="wipe-proof-banner">
+      <div class="wipe-proof-head">
+        <span class="badge badge-cyan">QUANTUM COLLAPSE COMPLETE</span>
+        <strong id="wipe-proof-title">Overlay restored cleanly.</strong>
+      </div>
+      <p id="wipe-proof-detail"></p>
+    </section>
+
+    <!-- Main 3-Column Bunker Workspace -->
+    <main class="bunker-grid">
+      <!-- LEFT COLUMN: Specimen Chamber -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2>1. Specimen Chamber</h2>
+          <span class="panel-meta">Firecracker Isolation</span>
+        </div>
+
+        <div class="mode-tabs" role="tablist">
+          <button class="tab-btn active" data-mode="curated" type="button">Curated</button>
+          <button class="tab-btn" data-mode="apify_url" type="button">Live URL</button>
+          <button class="tab-btn" data-mode="box_file" type="button">Box Vault</button>
+          <button class="tab-btn" data-mode="custom_text" type="button">Custom</button>
+        </div>
+
+        <!-- Curated Specimens -->
+        <div class="mode-pane" id="pane-curated">
+          <div class="specimen-list" id="specimen-list"></div>
+        </div>
+
+        <!-- Live URL via Apify -->
+        <div class="mode-pane hidden" id="pane-apify_url">
+          <label class="field-label" for="input-url">Sketchy Public URL (Harvested via Apify Connector)</label>
+          <input
+            class="text-input"
+            id="input-url"
+            type="url"
+            placeholder="https://example.com"
+            maxlength="1024"
+          >
+          <p class="field-help">
+            Apify's <code>rag-web-browser</code> Actor fetches the live page safely off-box via the Fly Connector,
+            then Jev checks it for prompt injection and social engineering.
+          </p>
+        </div>
+
+        <!-- Box Vault File -->
+        <div class="mode-pane hidden" id="pane-box_file">
+          <div class="box-toolbar">
+            <span class="field-label">Files in Your Box Account (Zero OAuth Token on VM)</span>
+            <button class="btn-ghost btn-sm" id="btn-load-box" type="button">Load Box Files</button>
+          </div>
+          <div class="box-file-list" id="box-file-list">
+            <p class="muted">Click "Load Box Files" to list files via the Box Connector.</p>
+          </div>
+        </div>
+
+        <!-- Custom Payload -->
+        <div class="mode-pane hidden" id="pane-custom_text">
+          <label class="field-label" for="input-custom">Paste Suspicious Script or Prompt-Injection Text</label>
+          <textarea
+            class="text-area"
+            id="input-custom"
+            rows="7"
+            maxlength="8192"
+            placeholder="Paste a suspicious postinstall script, receipt, or prompt-injection payload..."
+          ></textarea>
+          <p class="field-help" id="custom-exec-note">
+            Analyzed in quarantine by TypeSafeAI Jev, Pinecone, and Ollama Cloud.
+          </p>
+        </div>
+
+        <label class="toggle-row">
+          <input type="checkbox" id="chk-autowipe">
+          <span>Auto-wipe Sprite checkpoint if Jev <code>must_wipe_prob &ge; 0.55</code></span>
+        </label>
+
+        <button class="btn-primary btn-detonate" id="btn-detonate" type="button">
+          DETONATE SPECIMEN IN SANDBOX
+        </button>
+        <div class="inline-error hidden" id="detonate-error"></div>
+      </section>
+
+      <!-- CENTER COLUMN: Live Forensics & Dossier -->
+      <section class="panel panel-center">
+        <div class="panel-head">
+          <h2>2. Forensic Readout &amp; Uncle's Dossier</h2>
+          <span class="panel-meta" id="report-id-meta">Awaiting detonation</span>
+        </div>
+
+        <div class="empty-state" id="report-empty">
+          <div class="empty-title">THE BOX IS CURRENTLY BOTH CLEAN AND PARANOID.</div>
+          <p>
+            Select <strong>The Gravy Heist</strong> or any specimen on the left and click
+            <strong>DETONATE</strong> to watch live Firecracker execution, 0-secret Connector proof,
+            TypeSafeAI Jev calibrated probabilities, filesystem checkpoint diffs, and real VM rollback.
+          </p>
+        </div>
+
+        <div class="report-body hidden" id="report-body">
+          <!-- Verdict & Monologue -->
+          <div class="verdict-card" id="verdict-card">
+            <div class="verdict-top">
+              <span class="badge" id="verdict-badge">VERDICT</span>
+              <span class="verdict-provider" id="verdict-provider"></span>
+            </div>
+            <h3 class="verdict-headline" id="verdict-headline"></h3>
+            <blockquote class="uncle-quote" id="uncle-monologue"></blockquote>
+            <div class="fixes-block">
+              <div class="sub-label">RECOMMENDED ENGINEERING FIXES</div>
+              <ul class="fixes-list" id="fixes-list"></ul>
+            </div>
+            <div class="archive-badges" id="archive-badges"></div>
+          </div>
+
+          <!-- TypeSafeAI Jev Gauges -->
+          <div class="sub-card">
+            <div class="sub-card-head">
+              <h3>TypeSafeAI (Jev) Calibrated Decisions</h3>
+              <span class="chip" id="jev-meta">--</span>
+            </div>
+            <div class="jev-summary-row">
+              <div class="mini-metric">
+                <span class="mini-label">THREAT CLASS</span>
+                <strong id="jev-class">--</strong>
+              </div>
+              <div class="mini-metric">
+                <span class="mini-label">PARANOIA SCORE</span>
+                <strong id="jev-paranoia">--</strong>
+              </div>
+              <div class="mini-metric">
+                <span class="mini-label">CLASS CONFIDENCE</span>
+                <strong id="jev-conf">--</strong>
+              </div>
+            </div>
+            <div class="gauges" id="jev-gauges"></div>
+          </div>
+
+          <!-- Gravy Heist Proof + Checkpoint Diff -->
+          <div class="split-cards">
+            <div class="sub-card">
+              <div class="sub-card-head">
+                <h3>Gravy Heist Zero-Key Proof</h3>
+                <span class="badge badge-ok" id="audit-badge">0 LEAKED</span>
+              </div>
+              <div class="audit-rows" id="audit-rows"></div>
+            </div>
+
+            <div class="sub-card">
+              <div class="sub-card-head">
+                <h3>Checkpoint Filesystem Diff</h3>
+                <span class="chip" id="diff-source">--</span>
+              </div>
+              <div class="diff-list" id="diff-list"></div>
+            </div>
+          </div>
+
+          <!-- Execution stdout / strace -->
+          <div class="sub-card">
+            <div class="sub-card-head">
+              <h3>Sandbox Execution &amp; Syscall Telemetry</h3>
+              <span class="chip" id="exec-meta">--</span>
+            </div>
+            <pre class="code-box" id="exec-stdout"></pre>
+            <div class="syscall-box hidden" id="syscall-section">
+              <div class="sub-label">STRACE SYSCALL HIGHLIGHTS</div>
+              <pre class="code-box code-box-sm" id="exec-syscalls"></pre>
+            </div>
+          </div>
+
+          <!-- 9-Step Pipeline Timeline -->
+          <div class="sub-card">
+            <div class="sub-card-head">
+              <h3>Pipeline Execution Trace</h3>
+              <span class="chip">9-Stage Forensic Loop</span>
+            </div>
+            <ol class="timeline-list" id="timeline-list"></ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: Quantum Wipe & Pinecone Conspiracy Board -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2>3. Memory Wipe &amp; Conspiracy Board</h2>
+          <span class="panel-meta">Disk vs. Off-Box</span>
+        </div>
+
+        <!-- Checkpoint Wipe Box -->
+        <div class="wipe-card">
+          <div class="sub-label">EPHEMERAL LOCAL DISK (RESETS ON RESTORE)</div>
+          <p class="wipe-desc">
+            Restores the Sprite's writable ext4 overlay back to clean checkpoint
+            <code id="wipe-target-id">v0</code> via <code>sprite-env checkpoints restore</code>.
+            Every dropped file vanishes — while Pinecone &amp; Box remember.
+          </p>
+          <div class="sandbox-preview" id="sandbox-files-box"></div>
+          <div class="wipe-actions">
+            <button class="btn-danger" id="btn-wipe" type="button">
+              WIPE MY BRAIN (RESTORE CHECKPOINT)
+            </button>
+            <button class="btn-ghost btn-sm" id="btn-snapshot" type="button">
+              Create Clean Baseline Checkpoint
+            </button>
+          </div>
+          <div class="boot-stamp" id="boot-stamp">Boot: --</div>
+        </div>
+
+        <!-- Pinecone External Conspiracy Board -->
+        <div class="sub-card">
+          <div class="sub-card-head">
+            <h3>Pinecone Conspiracy Board</h3>
+            <span class="badge badge-cyan" id="pinecone-badge">SURVIVES WIPE</span>
+          </div>
+          <p class="muted small">
+            Behavioral threat vectors stored off-box via the Pinecone Connector. Even after Uncle wipes
+            this VM's disk, he still recognizes repeat psyops.
+          </p>
+          <div class="memory-list" id="conspiracy-list">
+            <p class="muted small">Loading Pinecone memory...</p>
+          </div>
+        </div>
+
+        <!-- Ephemeral Local SQLite Ledger -->
+        <div class="sub-card">
+          <div class="sub-card-head">
+            <h3>Local SQLite Ledger</h3>
+            <span class="badge badge-warn">WIPED ON RESTORE</span>
+          </div>
+          <div class="memory-list" id="ledger-list">
+            <p class="muted small">No local detonations since last clean checkpoint.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Quantum Collapse Reconnect Overlay (Modal without alert/confirm) -->
+  <div class="collapse-overlay hidden" id="collapse-overlay" role="dialog" aria-modal="true">
+    <div class="collapse-modal">
+      <div class="spinner"></div>
+      <h2>QUANTUM COLLAPSE IN PROGRESS</h2>
+      <p id="collapse-status">Executing sprite-env checkpoints restore...</p>
+      <div class="collapse-timer" id="collapse-timer">0.0s</div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
