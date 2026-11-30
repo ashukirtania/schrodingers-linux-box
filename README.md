@@ -3,6 +3,8 @@
 > **Uncle Schrödinger's Paranoid Firecracker Detonation Lab** — built for **Fly.io Hacksgiving 2026**.
 >
 > **Live Public Sprite Demo:** https://schrodingers-box-bgrcr.sprites.app
+>
+> **Narrated Video Demo (`demo_final.mp4`):** [Watch on Google Drive](https://drive.google.com/file/d/1pSidLtHUlTzTu9RKz5fkhhnhTPKpAOaR/view) · [GitHub Release v1.0](https://github.com/ashukirtania/schrodingers-linux-box/releases/tag/v1.0)
 
 An overly suspicious personal security agent that lives inside a hardware-isolated **Fly.io Sprite** and assumes every script, URL, or file attachment is a psyop. Drop in a sketchy file or URL: Uncle Schrödinger detonates and traces it (`strace` + filesystem diff) inside the real Firecracker Linux VM, proves **0 API keys leak** via **Fly Sprites Connectors**, scores the behavior in milliseconds using **TypeSafeAI (`Jev`)**, compiles a paranoid forensic dossier via **Google Gemini** *(or Ollama Cloud / OpenRouter)*, pins the threat fingerprint off-box to **Pinecone** *(and optionally archives to **Box**)*, and **wipes his own OS disk back to a clean Sprite checkpoint** (`sprite-env checkpoints restore`) *"so They can't track him"* — while Pinecone remembers every conspiracy across wipes.
 
