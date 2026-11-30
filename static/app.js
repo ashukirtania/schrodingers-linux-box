@@ -173,9 +173,9 @@
     svg.appendChild(svgEl('path', { d: 'M 99 28 A 50 50 0 0 1 120 68', fill: 'none', stroke: '#ef4444', 'stroke-width': 9, 'stroke-linecap': 'round' }));
 
     // Tick labels
-    svg.appendChild(svgEl('text', { x: 14, y: 79, fill: '#64748b', 'font-size': 9, 'font-family': 'monospace' }, '0.0'));
-    svg.appendChild(svgEl('text', { x: 63, y: 12, fill: '#64748b', 'font-size': 9, 'font-family': 'monospace' }, '1.0'));
-    svg.appendChild(svgEl('text', { x: 112, y: 79, fill: '#64748b', 'font-size': 9, 'font-family': 'monospace' }, '2.0'));
+    svg.appendChild(svgEl('text', { x: 4, y: 79, fill: '#94a3b8', 'font-size': 8.5, 'font-family': 'monospace' }, '0.0'));
+    svg.appendChild(svgEl('text', { x: 63, y: 11, fill: '#94a3b8', 'font-size': 8.5, 'font-family': 'monospace' }, '1.0'));
+    svg.appendChild(svgEl('text', { x: 119, y: 79, fill: '#94a3b8', 'font-size': 8.5, 'font-family': 'monospace' }, '2.0'));
 
     // Needle
     const needleColor = clamped >= 1.2 ? '#ef4444' : clamped >= 0.6 ? '#f59e0b' : '#22d3ee';
@@ -215,38 +215,49 @@
   function renderConspiracyCorkboard(matches) {
     const stage = $('corkboard-stage');
     stage.replaceChildren();
-    const svg = svgEl('svg', { viewBox: '0 0 340 190', class: 'corkboard-svg' });
+    const svg = svgEl('svg', { viewBox: '0 0 360 198', class: 'corkboard-svg' });
 
     // Subtle board title stamp
     svg.appendChild(
-      svgEl('text', { x: 10, y: 16, fill: 'rgba(252,211,77,0.72)', 'font-size': 8.5, 'font-family': 'monospace', 'font-weight': 'bold' }, 'PINECONE OFF-BOX CONSPIRACY GRAPH (SURVIVES VM WIPE)')
+      svgEl('text', { x: 10, y: 15, fill: 'rgba(252,211,77,0.78)', 'font-size': 8.5, 'font-family': 'monospace', 'font-weight': 'bold' }, 'PINECONE OFF-BOX CONSPIRACY GRAPH (SURVIVES VM WIPE)')
     );
 
-    const list = (matches || []).slice(0, 5);
+    // Deduplicate by specimen so the corkboard showcases diverse threat clusters
+    const unique = [];
+    const seen = new Set();
+    for (const m of matches || []) {
+      const key = `${m.specimen || ''}|${m.threat_class || ''}`;
+      if (!seen.has(key)) {
+        seen.add(key);
+        unique.push(m);
+      }
+      if (unique.length >= 5) break;
+    }
+    const list = unique.length >= 2 ? unique : (matches || []).slice(0, 5);
     if (list.length === 0) {
       svg.appendChild(
-        svgEl('text', { x: 170, y: 102, 'text-anchor': 'middle', fill: '#a89078', 'font-size': 11, 'font-family': 'monospace' }, 'No threats pinned yet — detonate a specimen!')
+        svgEl('text', { x: 180, y: 104, 'text-anchor': 'middle', fill: '#a89078', 'font-size': 11, 'font-family': 'monospace' }, 'No threats pinned yet — detonate a specimen!')
       );
       stage.appendChild(svg);
       return;
     }
 
-    // Organic pin coordinates on the corkboard
+    // Organic pin coordinates with generous margins
     const coords = [
-      [170, 54],
-      [70, 108],
-      [270, 104],
-      [112, 158],
-      [234, 156],
+      [180, 52],
+      [82, 108],
+      [278, 106],
+      [108, 166],
+      [252, 166],
     ];
 
     // Draw glowing red conspiracy yarn lines connecting nodes first (behind cards)
     for (let i = 1; i < list.length; i++) {
       const [x1, y1] = coords[0];
       const [x2, y2] = coords[i];
-      svg.appendChild(svgEl('line', { x1, y1: y1 - 12, x2, y2: y2 - 12, stroke: 'rgba(239,68,68,0.82)', 'stroke-width': 1.8, 'stroke-dasharray': i % 2 === 0 ? '4 2' : 'none' }));
+      svg.appendChild(svgEl('line', { x1, y1: y1 - 12, x2, y2: y2 - 12, stroke: 'rgba(239,68,68,0.85)', 'stroke-width': 1.8, 'stroke-dasharray': i % 2 === 0 ? '4 2' : 'none' }));
       const mx = (x1 + x2) / 2;
-      const my = (y1 + y2) / 2 - 14;
+      const my = (y1 + y2) / 2 - 12;
       svg.appendChild(svgEl('rect', { x: mx - 17, y: my - 7, width: 34, height: 13, rx: 3, fill: '#1f0c0e', stroke: '#ef4444', 'stroke-width': 0.8 }));
       svg.appendChild(svgEl('text', { x: mx, y: my + 2.5, 'text-anchor': 'middle', fill: '#fca5a5', 'font-size': 8, 'font-family': 'monospace' }, String(list[i].score)));
     }
@@ -258,8 +269,8 @@
     list.forEach((m, idx) => {
       const [cx, cy] = coords[idx];
       const isBenign = m.threat_class === 'benign';
-      const w = 114;
-      const h = 36;
+      const w = 136;
+      const h = 38;
       const g = svgEl('g');
       g.appendChild(
         svgEl('rect', {
@@ -276,10 +287,15 @@
       // Red thumbtack pin
       g.appendChild(svgEl('circle', { cx, cy: cy - h / 2 + 2, r: 4, fill: isBenign ? '#10b981' : '#ef4444', stroke: '#fff', 'stroke-width': 0.9 }));
 
-      const label = (m.specimen || 'Specimen').replace(' (Secret Exfil Attempt)', '').slice(0, 17);
+      const label = (m.specimen || 'Specimen')
+        .replace(' (Secret Exfil Attempt)', '')
+        .replace(' (Prompt Injection)', '')
+        .replace('Live Web Harvest: ', 'URL: ')
+        .slice(0, 20);
+      const clsShort = String(m.threat_class || 'unknown').replace('persistence_malware', 'persistence').replace('prompt_injection', 'prompt_inj');
       g.appendChild(svgEl('text', { x: cx, y: cy - 1, 'text-anchor': 'middle', fill: '#f1f5f9', 'font-size': 8.5, 'font-family': 'monospace', 'font-weight': 'bold' }, label));
       g.appendChild(
-        svgEl('text', { x: cx, y: cy + 11, 'text-anchor': 'middle', fill: isBenign ? '#6ee7b7' : '#fca5a5', 'font-size': 7.5, 'font-family': 'monospace' }, `${m.threat_class} · ${m.secrets_leaked} leaked`)
+        svgEl('text', { x: cx, y: cy + 11, 'text-anchor': 'middle', fill: isBenign ? '#6ee7b7' : '#fca5a5', 'font-size': 7.5, 'font-family': 'monospace' }, `${clsShort} · ${m.secrets_leaked} keys`)
       );
       svg.appendChild(g);
     });

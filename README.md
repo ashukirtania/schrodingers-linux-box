@@ -16,7 +16,7 @@ An overly suspicious personal security agent that lives inside a hardware-isolat
 | **Zero-Secret Connectors + Auto-Discovery** | Calls `GET https://api.sprites.dev/v1/gateway/list` at runtime. Zero API keys or OAuth tokens exist in `os.environ` or on disk. The **Gravy Heist** specimen actively tries to steal them and gets **0 leaked secrets**. |
 | **Copy-on-Write Checkpoints & `/.sprite/checkpoints/`** | Diffs live post-detonation filesystem state directly against the read-only mounted clean baseline snapshot, then triggers a real **`sprite-env checkpoints restore`** to vaporize dropped malware & reset local SQLite. |
 | **Persistent Off-Box Memory vs. Ephemeral Disk** | Local SQLite ledger resets when the Sprite wipes its overlay; **Pinecone** (Red-String Conspiracy Board) & **Box** (Forensic Dossiers) survive off-box through Connectors. |
-| **Sprite Services & Wake-on-HTTP URL** | Zero-dependency pure Python 3 stdlib server registered via `sprite-env services create --http-port 8080`. Wakes on HTTP request, sleeps to \$0 compute when idle. |
+| **Sprite Services & Wake-on-HTTP URL** | Zero-dependency pure Python 3 stdlib server registered via `sprite-env services create --http-port 8080`. Wakes on HTTP request, sleeps to $0 compute when idle. |
 
 ---
 

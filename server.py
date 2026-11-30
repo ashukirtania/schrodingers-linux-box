@@ -228,8 +228,8 @@ class SchrodingerHandler(BaseHTTPRequestHandler):
 
             if path == "/api/conspiracy":
                 board = HUB.query_conspiracy_board(
-                    "malware credential heist prompt injection backdoor paranoia detonation",
-                    top_k=8,
+                    "malware credential heist prompt injection postinstall recipe web harvest detonation",
+                    top_k=16,
                 )
                 self._send_json({"ok": True, "board": board})
                 return

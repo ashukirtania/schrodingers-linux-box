@@ -5,3 +5,5 @@ runtime_data/
 .sprite
 .env
 *.sqlite3
+demo.mp4
+preview*.png
