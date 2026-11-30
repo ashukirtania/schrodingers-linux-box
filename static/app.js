@@ -377,18 +377,18 @@
       const willRestart = res.wipe && res.wipe.will_restart_vm;
 
       if (willRestart) {
-        statusEl.textContent = `Firecracker VM overlay restoring to ${targetId}... polling /api/health`;
-        await new Promise((r) => setTimeout(r, 1300));
+        statusEl.textContent = `Firecracker VM overlay restoring to ${targetId}... waiting for fresh boot`;
+        await new Promise((r) => setTimeout(r, 1800));
         let recovered = false;
-        for (let i = 0; i < 45; i++) {
+        for (let i = 0; i < 60; i++) {
           try {
             const h = await apiJson('/api/health');
-            if (h.ok && (h.boot_time_utc !== oldBoot || i > 5)) {
+            if (h.ok && h.boot_time_utc && h.boot_time_utc !== oldBoot) {
               recovered = true;
               break;
             }
           } catch {
-            // Expected while Sprite restarts services
+            // Expected 502/network reset while Sprite restarts services
           }
           await new Promise((r) => setTimeout(r, 450));
         }
